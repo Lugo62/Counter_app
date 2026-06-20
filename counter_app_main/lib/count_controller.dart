@@ -1,5 +1,3 @@
-
-
 import 'package:counter_app_main/count_model.dart';
 import 'package:flutter/material.dart';
 
@@ -12,8 +10,11 @@ class CountController extends ChangeNotifier {
   }
 
   void decrement() {
-    _count.count--;
-    notifyListeners();
+    if (_count.count == 0) {
+    } else {
+      _count.count--;
+      notifyListeners();
+    }
   }
 
   void reset() {

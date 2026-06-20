@@ -1,5 +1,6 @@
 import 'package:counter_app_main/count_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 class HomeTwo extends StatelessWidget {
@@ -7,96 +8,122 @@ class HomeTwo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final countValue = context.watch<CountController>().count.count.toString();
+
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(height: 40),
+      backgroundColor: const Color(0xffF5F5F7),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 28),
+          child: Column(
+            children: [
+              const Spacer(),
 
-            Text(
-              "counter app",
-              style: TextStyle(color: Colors.black, fontSize: 30),
-            ),
+              const Text(
+                "Counter",
+                style: TextStyle(
+                  fontSize: 36,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.black87,
+                ),
+              ),
 
-            Text(
-              context.watch<CountController>().count.count.toString(),
-              style: TextStyle(fontSize: 100, color: Colors.black),
-            ),
+              const SizedBox(height: 12),
 
-            SizedBox(height: 30),
+              const Text(
+                "Provider State Management",
+                style: TextStyle(color: Colors.grey, fontSize: 16),
+              ),
 
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+              const SizedBox(height: 60),
 
-              children: [
-                SizedBox(
-                  width: 70,
-                  height: 70,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      context.read<CountController>().decrement();
-                    },
-                    child: Text("-"),
-                    style: ElevatedButton.styleFrom(
-                      shape: CircleBorder(),
-                      backgroundColor: Colors.red,
-                      foregroundColor: Colors.white,
-                      textStyle: TextStyle(
-                        fontSize: 30,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                transitionBuilder: (child, animation) =>
+                    ScaleTransition(scale: animation, child: child),
+                child: Text(
+                  countValue,
+                  key: ValueKey(countValue),
+                  style: const TextStyle(
+                    fontSize: 110,
+                    fontWeight: FontWeight.w300,
+                    color: Colors.black,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 50),
+
+              Divider(color: Colors.grey.shade300, thickness: 1),
+
+              const Spacer(),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 58,
+                      child: FilledButton(
+                        onPressed: () =>
+                            context.read<CountController>().decrement(),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xffE5E5EA),
+                          foregroundColor: Colors.black,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          elevation: 0,
+                        ),
+                        child: const Icon(Icons.remove),
                       ),
                     ),
                   ),
-                ),
 
-                SizedBox(width: 20),
+                  const SizedBox(width: 14),
 
-                SizedBox(
-                  width: 70,
-                  height: 70,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      context.read<CountController>().increment();
-                    },
-                    child: Text("+"),
-                    style: ElevatedButton.styleFrom(
-                      shape: CircleBorder(),
-                      backgroundColor: const Color.fromARGB(255, 0, 189, 82),
-                      foregroundColor: Colors.white,
-                      textStyle: TextStyle(
-                        fontSize: 30,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                  SizedBox(
+                    width: 58,
+                    height: 58,
+                    child: FilledButton(
+                      onPressed: () => context.read<CountController>().reset(),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xffE5E5EA),
+                        foregroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        elevation: 0,
+                      ),
+                      child: const Icon(Icons.refresh_rounded, size: 22),
+                    ),
+                  ),
+
+                  const SizedBox(width: 14),
+
+                  Expanded(
+                    child: SizedBox(
+                      height: 58,
+                      child: FilledButton(
+                        onPressed: () =>
+                            context.read<CountController>().increment(),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: Colors.black,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          elevation: 0,
+                        ),
+                        child: const Icon(Icons.add),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-
-            SizedBox(height: 30),
-
-            ElevatedButton(
-              onPressed: () {
-                context.read<CountController>().reset();
-              },
-              child: Text(
-                "Reset",
-                style: TextStyle(fontSize: 13, color: Colors.white),
+                ],
               ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 25, 0, 255),
-                textStyle: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
 
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-          ],
+              const SizedBox(height: 40),
+            ],
+          ),
         ),
       ),
     );
